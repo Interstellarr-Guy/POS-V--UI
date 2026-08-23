@@ -1,0 +1,20 @@
+import { useState } from 'react'
+import reactLogo from './assets/react.svg'
+import viteLogo from './assets/vite.svg'
+import heroImg from './assets/hero.png'
+import './App.css'
+import ProductTiles from './components/ProductTiles'
+
+function App() {
+  const [count, setCount] = useState(0)
+
+  return (
+    
+     <div className='h-screen bg-black'>
+     <ProductTiles />
+     </div>
+        
+  )
+}
+
+export default App
