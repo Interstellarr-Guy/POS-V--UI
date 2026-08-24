@@ -126,7 +126,22 @@ function ProductTiles() {
             <h2 className="pb-2 pt-2">Products</h2>
 
             <div className="product-grid ml-5 mt-5">
+                
+                {/* show groups */}
+                {groups.map(group =>(
+                    <button
+                        key={group.id}
+                        className="group-tile"
+                        onClick={() =>
+                            setShowNewGroup(group)
+                        }
+                    >
+                        <strong>
+                            {group.name}
+                        </strong>
 
+                    </button>
+                ))}
                 {products.map(product => (
 
                     <button
@@ -148,21 +163,7 @@ function ProductTiles() {
 
                 ))}
 
-                {/* show groups */}
-                {groups.map(group =>(
-                    <button
-                        key={group.id}
-                        className="group-tile"
-                        onClick={() =>
-                            setShowNewGroup(group)
-                        }
-                    >
-                        <strong>
-                            {group.name}
-                        </strong>
-
-                    </button>
-                ))}
+                
 
                 <button
                     className="new-tile"
