@@ -136,7 +136,6 @@ function ProductTiles() {
                             setSelectedProduct(product)
                         }
                     >
-
                         <strong>
                             {product.name}
                         </strong>
@@ -147,6 +146,22 @@ function ProductTiles() {
 
                     </button>
 
+                ))}
+
+                {/* show groups */}
+                {groups.map(group =>(
+                    <button
+                        key={group.id}
+                        className="group-tile"
+                        onClick={() =>
+                            setShowNewGroup(group)
+                        }
+                    >
+                        <strong>
+                            {group.name}
+                        </strong>
+
+                    </button>
                 ))}
 
                 <button

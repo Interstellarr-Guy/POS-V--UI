@@ -10,17 +10,16 @@ h2{
     display: grid;
     grid-template-columns: repeat(4, 160px);
     gap: 15px;
-    background-color: #703333;
+    background-color: #333;
 }
-
-
 
 .product-tile,
 .new-tile {
     height: 110px;
     border: 1px solid #939191;
     border-radius: 10px;
-    background: #666;
+   
+    background: #746060;
     cursor: pointer;
 
     display: flex;
@@ -32,6 +31,21 @@ h2{
 .product-tile span {
     margin-top: 8px;
     font-size: 18px;
+}
+.group-tile{
+    margin-top: 8px;
+    font-size: 18px;
+     background: #666;
+    height: 110px;
+    border: 1px solid #939191;
+    border-radius: 10px;
+    
+    cursor: pointer;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
 
 .new-tile {
