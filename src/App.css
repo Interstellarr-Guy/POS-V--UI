@@ -1,15 +1,25 @@
+
+h2{
+ color:red;
+ Text-align:center;
+ background-color: black;
+}
+
 .product-grid {
     display: grid;
     grid-template-columns: repeat(4, 160px);
     gap: 15px;
+    background-color: #333;
 }
+
+
 
 .product-tile,
 .new-tile {
     height: 110px;
-    border: 1px solid #ddd;
+    border: 1px solid #939191;
     border-radius: 10px;
-    background: white;
+    background: #666;
     cursor: pointer;
 
     display: flex;
@@ -24,7 +34,8 @@
 }
 
 .new-tile {
-    border: 2px dashed #aaa;
+    border: 2px  #aaa;
+    background-color: #444;
 }
 
 .product-form {

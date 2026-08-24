@@ -121,11 +121,11 @@ function ProductTiles() {
     };
 
     return (
-        <div className="pos-container">
+        <div className="pos-container ">
 
             <h2>Products</h2>
 
-            <div className="product-grid">
+            <div className="product-grid ml-5 mt-5">
 
                 {products.map(product => (
 
@@ -141,7 +141,7 @@ function ProductTiles() {
                             {product.name}
                         </strong>
 
-                        <span>
+                        <span className="text-[#2f3b2e]">
                             ₹{product.price}
                         </span>
 
