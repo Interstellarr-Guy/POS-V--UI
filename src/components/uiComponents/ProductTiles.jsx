@@ -2,12 +2,12 @@ import { useEffect, useState } from "react";
 import {
     getProducts,
     createProduct
-} from "./service/productService";
+} from "../service/productService";
 
 import {
     getGroups,
     createGroup
-} from "./service/groupService";
+} from "../service/groupService";
 
 function ProductTiles() {
 
@@ -121,9 +121,9 @@ function ProductTiles() {
     };
 
     return (
-        <div className="pos-container ">
+        <div className="pos-container w-full">
 
-            <h2>Products</h2>
+            <h2 className="pb-2 pt-2">Products</h2>
 
             <div className="product-grid ml-5 mt-5">
 
