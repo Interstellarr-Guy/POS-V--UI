@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
     getProducts,
     createProduct
@@ -8,8 +9,29 @@ import {
     getGroups,
     createGroup
 } from "../service/groupService";
+import GroupedProducts from "./GroupedProducts";
 
-function ProductTiles() {
+function ProductTiles({
+
+    page,
+
+    setPage,
+
+}) {
+    
+    const navigate = useNavigate();
+
+    
+     const renderPage = () => {
+    switch (page) {
+      case "groupedCalendar":
+        return <GroupedProducts />; 
+      case "home":
+        return <ProductTiles />;
+      default:
+        return <ProductTiles />;
+    }
+  };
 
     const [products, setProducts] = useState([]);
 
@@ -121,6 +143,7 @@ function ProductTiles() {
     };
 
     return (
+        
         <div className="pos-container w-full">
 
             <h2 className="pb-2 pt-2">Products</h2>
@@ -133,7 +156,7 @@ function ProductTiles() {
                         key={group.id}
                         className="group-tile"
                         onClick={() =>
-                            setShowNewGroup(group)
+                            setPage(<GroupedProducts/>)
                         }
                     >
                         <strong>
