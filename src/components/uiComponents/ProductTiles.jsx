@@ -143,45 +143,69 @@ function ProductTiles({
     };
 
     return (
-        
-        
-        <div className="pos-container w-full">
+    <div className="pos-container w-full">
 
-            <h2 className="pb-2 pt-2">Products</h2>
+        <h2 className="pb-2 pt-2">
+            Products
+        </h2>
+
+
+        {/* GROUPS */}
+
+        <div className="product-grid ml-5 mt-5">
+
+            {groups.map(group => (
+
+                <button
+                    key={group.id}
+                    className="group-tile"
+                    onClick={() => {
+                        setSelectedGroup(group);
+                        setSelectedProduct(null);
+                    }}
+                >
+
+                    <strong>
+                        {group.name}
+                    </strong>
+
+                </button>
+
+            ))}
+
+        </div>
+
+
+        {/* PRODUCT AREA */}
+
+        <div className="mt-5">
+
+            {selectedGroup && (
+
+                <button
+                    className="mb-4"
+                    onClick={() => {
+                        setSelectedGroup(null);
+                        setSelectedProduct(null);
+                    }}
+                >
+                    ← Back to Main Menu
+                </button>
+
+            )}
+
+            <h3>
+
+                {selectedGroup
+                    ? `${selectedGroup.name} Products`
+                    : "Main Menu Products"
+                }
+
+            </h3>
+
 
             <div className="product-grid ml-5 mt-5">
-                
-                {/* show groups */}
-                
-                {groups.map(group =>(
-                    <button
-                        key={group.id}
-                        className="group-tile"
-                        onClick={() =>{
-                            setSelectedGroup(group);
-                            setSelectedProduct(null);
-                        }}
-                    >   
-                        <strong>
-                            {group.name}
-                        </strong>
 
-                    </button>
-                ))}
-                
-                {selectedGroup && (
-    <button
-        className="mb-3"
-        onClick={() => {
-            setSelectedGroup(null);
-            setSelectedProduct(null);
-        }}
-    >
-        ← Back to Main Menu
-    </button>
-)}
-                
-                
                 {displayedProducts.map(product => (
 
                     <button
@@ -191,6 +215,7 @@ function ProductTiles({
                             setSelectedProduct(product)
                         }
                     >
+
                         <strong>
                             {product.name}
                         </strong>
@@ -202,9 +227,10 @@ function ProductTiles({
                     </button>
 
                 ))}
-                
-                
-                
+
+
+                {/* NEW PRODUCT */}
+
                 <button
                     className="new-tile"
                     onClick={() =>
@@ -214,126 +240,146 @@ function ProductTiles({
                     + New Product
                 </button>
                  
-                <button
-                  className="new-tile"
-                  onClick={() => setShowNewGroup(true)}
->
-                + New Group
-                </button>
+                 
                 
+        {/* NEW GROUP */}
+
+        <button
+            className="new-tile"
+            onClick={() =>
+                setShowNewGroup(true)
+            }
+        >
+            + New Group
+        </button> 
+            </div>
+
+        </div>
+
+
+
+
+        {/* SELECTED PRODUCT */}
+
+        {selectedProduct && (
+
+            <div className="product-details">
+
+                <h3>
+                    {selectedProduct.name}
+                </h3>
+
+                <p>
+                    Price: ₹{selectedProduct.price}
+                </p>
+
+                <p>
+                    Tax: {selectedProduct.tax}%
+                </p>
 
             </div>
 
-            {selectedProduct && (
+        )}
 
-                <div className="product-details">
 
-                    <h3>
-                        {selectedProduct.name}
-                    </h3>
+        {/* PRODUCT FORM */}
 
-                    <p>
-                        Price: ₹{selectedProduct.price}
-                    </p>
+        {showNewProduct && (
 
-                    <p>
-                        Tax: {selectedProduct.tax}%
-                    </p>
+            <div className="product-form">
 
-                </div>
-            )}
+                <h3>New Product</h3>
 
-            {showNewProduct && (
+                <input
+                    placeholder="Product name"
+                    value={form.name}
+                    onChange={e =>
+                        setForm({
+                            ...form,
+                            name: e.target.value
+                        })
+                    }
+                />
 
-                <div className="product-form">
+                <input
+                    type="number"
+                    placeholder="Price"
+                    value={form.price}
+                    onChange={e =>
+                        setForm({
+                            ...form,
+                            price: e.target.value
+                        })
+                    }
+                />
 
-                    <h3>New Product</h3>
+                <input
+                    type="number"
+                    placeholder="Tax %"
+                    value={form.tax}
+                    onChange={e =>
+                        setForm({
+                            ...form,
+                            tax: e.target.value
+                        })
+                    }
+                />
 
-                    <input
-                        placeholder="Product name"
-                        value={form.name}
-                        onChange={e =>
-                            setForm({
-                                ...form,
-                                name: e.target.value
-                            })
-                        }
-                    />
+                <button onClick={handleSave}>
+                    Save
+                </button>
 
-                    <input
-                        type="number"
-                        placeholder="Price"
-                        value={form.price}
-                        onChange={e =>
-                            setForm({
-                                ...form,
-                                price: e.target.value
-                            })
-                        }
-                    />
+                <button
+                    onClick={() =>
+                        setShowNewProduct(false)
+                    }
+                >
+                    Cancel
+                </button>
 
-                    <input
-                        type="number"
-                        placeholder="Tax %"
-                        value={form.tax}
-                        onChange={e =>
-                            setForm({
-                                ...form,
-                                tax: e.target.value
-                            })
-                        }
-                    />
+            </div>
 
-                    <button onClick={handleSave}>
-                        Save
-                    </button>
+        )}
 
-                    <button
-                        onClick={() =>
-                            setShowNewProduct(false)
-                        }
-                    >
-                        Cancel
-                    </button>
 
-                </div>
-            )}
+        {/* GROUP FORM */}
 
-            {showNewGroup && (
+        {showNewGroup && (
 
-    <div className="product-form">
+            <div className="product-form">
 
-        <h3>New Group</h3>
+                <h3>New Group</h3>
 
-        <input
-            type="text"
-            placeholder="Group name"
-            value={groupName}
-            onChange={(e) =>
-                setGroupName(e.target.value)
-            }
-        />
+                <input
+                    type="text"
+                    placeholder="Group name"
+                    value={groupName}
+                    onChange={e =>
+                        setGroupName(e.target.value)
+                    }
+                />
 
-        <button onClick={handleCreateGroup}>
-            Save
-        </button>
+                <button
+                    onClick={handleCreateGroup}
+                >
+                    Save
+                </button>
 
-        <button
-            onClick={() => {
-                setShowNewGroup(false);
-                setGroupName("");
-            }}
-        >
-            Cancel
-        </button>
+                <button
+                    onClick={() => {
+                        setShowNewGroup(false);
+                        setGroupName("");
+                    }}
+                >
+                    Cancel
+                </button>
+
+            </div>
+
+        )}
 
     </div>
-)}
-
-        </div>
-        
-
-    );
+);
 }
 
 export default ProductTiles;
