@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+
 import {
     getProducts,
     createProduct
@@ -9,7 +9,7 @@ import {
     getGroups,
     createGroup
 } from "../service/groupService";
-import GroupedProducts from "./GroupedProducts";
+
 
 function ProductTiles({
 
@@ -19,19 +19,8 @@ function ProductTiles({
 
 }) {
     
-    const navigate = useNavigate();
 
-    
-     const renderPage = () => {
-    switch (page) {
-      case "groupedCalendar":
-        return <GroupedProducts />; 
-      case "home":
-        return <ProductTiles />;
-      default:
-        return <ProductTiles />;
-    }
-  };
+    const [selectedGroup, setSelectedGroup] = useState(null);
 
     const [products, setProducts] = useState([]);
 
@@ -55,6 +44,17 @@ function ProductTiles({
         tax: "",
         groupId: 1
     });
+
+    const displayedProducts = selectedGroup
+    ? products.filter(
+        product =>
+            product.group?.id === selectedGroup.id
+      )
+    : products.filter(
+        product =>
+            product.group === null ||
+            product.group === undefined
+      );
 
     useEffect(() => {
         loadProducts();
@@ -144,6 +144,7 @@ function ProductTiles({
 
     return (
         
+        
         <div className="pos-container w-full">
 
             <h2 className="pb-2 pt-2">Products</h2>
@@ -151,21 +152,37 @@ function ProductTiles({
             <div className="product-grid ml-5 mt-5">
                 
                 {/* show groups */}
+                
                 {groups.map(group =>(
                     <button
                         key={group.id}
                         className="group-tile"
-                        onClick={() =>
-                            setPage(<GroupedProducts/>)
-                        }
-                    >
+                        onClick={() =>{
+                            setSelectedGroup(group);
+                            setSelectedProduct(null);
+                        }}
+                    >   
                         <strong>
                             {group.name}
                         </strong>
 
                     </button>
                 ))}
-                {products.map(product => (
+                
+                {selectedGroup && (
+    <button
+        className="mb-3"
+        onClick={() => {
+            setSelectedGroup(null);
+            setSelectedProduct(null);
+        }}
+    >
+        ← Back to Main Menu
+    </button>
+)}
+                
+                
+                {displayedProducts.map(product => (
 
                     <button
                         key={product.id}
@@ -185,9 +202,9 @@ function ProductTiles({
                     </button>
 
                 ))}
-
                 
-
+                
+                
                 <button
                     className="new-tile"
                     onClick={() =>
@@ -196,13 +213,14 @@ function ProductTiles({
                 >
                     + New Product
                 </button>
-
+                 
                 <button
                   className="new-tile"
                   onClick={() => setShowNewGroup(true)}
 >
                 + New Group
                 </button>
+                
 
             </div>
 
@@ -313,6 +331,8 @@ function ProductTiles({
 )}
 
         </div>
+        
+
     );
 }
 
