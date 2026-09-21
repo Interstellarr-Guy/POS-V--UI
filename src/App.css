@@ -86,3 +86,114 @@ h2{
     border-radius: 6px;
     cursor: pointer;
 }
+
+/* Bill summary Styles */
+.bill-container {
+            width: 25%;
+            min-width: 320px; /* Prevents layout collapse on smaller screens */
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            color: var(--text-main);
+            font-size: 13px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .store-name {
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .store-meta {
+            color: var(--text-muted);
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+        .bill-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            color: var(--text-muted);
+            font-size: 11px;
+        }
+
+        .item-list {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 16px;
+        }
+
+        .item-list th {
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 6px;
+        }
+
+        .item-list td {
+            padding: 8px 0;
+            border-bottom: 1px solid #f1f3f5;
+            vertical-align: top;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .item-qty {
+            color: var(--text-muted);
+            font-size: 11px;
+            margin-top: 2px;
+        }
+
+        .summary-section {
+            border-top: 1px dashed var(--border-color);
+            padding-top: 12px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+        }
+
+        .summary-row.total {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-top: 4px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 11px;
+        }
+
+        .payment-method {
+            display: inline-block;
+            background-color: #e9ecef;
+            color: var(--text-main);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
