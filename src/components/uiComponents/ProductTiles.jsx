@@ -237,7 +237,7 @@ function ProductTiles({
                         setShowNewProduct(true)
                     }
                 >
-                    + New Product
+                    New Product
                 </button>
                  
                  
@@ -250,14 +250,11 @@ function ProductTiles({
                 setShowNewGroup(true)
             }
         >
-            + New Group
+          New Group
         </button> 
             </div>
 
         </div>
-
-
-
 
         {/* SELECTED PRODUCT */}
 
